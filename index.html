@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Launceston Time and Date — OBS Browser Source</title>
+  <style>
+    :root {
+      /* Sized to match the supplied 1920 x 1080 reference screenshot. */
+      --font-size: 32px;
+      --text-fill: #ffffff;
+      --text-outline: #000000;
+      --outline-width: 2px;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    body {
+      font-family: Calibri, Arial, sans-serif;
+    }
+
+    #clock {
+      /* Reference position on a 1920 x 1080 OBS canvas.
+         The unequal left/bottom spacing is intentional. */
+      position: absolute;
+      left: 30px;
+      bottom: 8px;
+      display: inline-block;
+      white-space: nowrap;
+      color: var(--text-fill);
+      font-size: var(--font-size);
+      font-weight: 400;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      -webkit-text-stroke: var(--outline-width) var(--text-outline);
+      paint-order: stroke fill;
+      /* Extra edge contrast for browsers that render text-stroke lightly. */
+      text-shadow:
+        -2px -2px 0 var(--text-outline),
+         0   -2px 0 var(--text-outline),
+         2px -2px 0 var(--text-outline),
+        -2px  0   0 var(--text-outline),
+         2px  0   0 var(--text-outline),
+        -2px  2px 0 var(--text-outline),
+         0    2px 0 var(--text-outline),
+         2px  2px 0 var(--text-outline);
+      padding: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="clock" aria-label="Launceston local time and date">--:-- -- --/--/--</div>
+
+  <script>
+    (() => {
+      const clock = document.getElementById('clock');
+      const timeZone = 'Australia/Hobart';
+
+      const timeFormatter = new Intl.DateTimeFormat('en-AU', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h12'
+      });
+
+      const dateFormatter = new Intl.DateTimeFormat('en-AU', {
+        timeZone,
+        day: '2-digit',
+        month: '2-digit',
+        year: '2-digit'
+      });
+
+      function updateClock() {
+        const now = new Date();
+        const timeParts = Object.fromEntries(
+          timeFormatter.formatToParts(now).map(part => [part.type, part.value])
+        );
+        const dateParts = Object.fromEntries(
+          dateFormatter.formatToParts(now).map(part => [part.type, part.value])
+        );
+
+        const time = `${timeParts.hour}:${timeParts.minute} ${timeParts.dayPeriod.toLowerCase()}`;
+        const date = `${dateParts.day}/${dateParts.month}/${dateParts.year}`;
+        clock.textContent = `${time} ${date}`;
+      }
+
+      updateClock();
+      // Refresh regularly; the displayed time is based on the device's current clock.
+      setInterval(updateClock, 1000);
+    })();
+  </script>
+</body>
+</html>
