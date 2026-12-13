@@ -7,7 +7,7 @@
   <style>
     :root {
       /* Sized to match the supplied 1920 x 1080 reference screenshot. */
-      --font-size: 32px;
+      --font-size: 33px;
       --text-fill: #ffffff;
       --text-outline: #000000;
       --outline-width: 2px;
@@ -27,11 +27,11 @@
     }
 
     #clock {
-      /* Reference position on a 1920 x 1080 OBS canvas.
-         The unequal left/bottom spacing is intentional. */
+      /* Matching safe-area offsets from the top and left edges of a
+         1920 x 1080 OBS canvas, so the clock stays clear of cropped corners. */
       position: absolute;
-      left: 30px;
-      bottom: 8px;
+      left: 28px;
+      top: 28px;
       display: inline-block;
       white-space: nowrap;
       color: var(--text-fill);
